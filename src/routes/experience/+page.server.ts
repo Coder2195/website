@@ -1,6 +1,10 @@
 import type { MetaTagsProps } from "svelte-meta-tags";
 import type { GetExperienceQuery } from "#lib/graphql/generated.ts";
-import { GET_EXPERIENCE, hygraph } from "#lib/graphql/index.ts";
+import {
+	GET_EXPERIENCE,
+	type GetExperienceCourse,
+	hygraph,
+} from "#lib/graphql/index.ts";
 import type { PageServerLoad } from "./$types";
 
 export const config = {
@@ -12,8 +16,11 @@ export const config = {
 export const prerender = false;
 
 export const load: PageServerLoad = async () => {
-	let { workExperiences, courses } =
-		await hygraph.request<GetExperienceQuery>(GET_EXPERIENCE);
+	let {
+		workExperiences,
+		courses: rawCourses,
+		courseTerms,
+	} = await hygraph.request<GetExperienceQuery>(GET_EXPERIENCE);
 
 	workExperiences = workExperiences.sort((a, b) => {
 		const currentlyA = a.endDate == null || new Date(a.endDate) > new Date();
@@ -23,13 +30,19 @@ export const load: PageServerLoad = async () => {
 		return new Date(b.startDate).getTime() - new Date(a.startDate).getTime();
 	});
 
+	const courseMap: { [key: string]: GetExperienceCourse } = {};
+	for (const course of rawCourses) courseMap[course.id] = course;
+
 	const pageMetaTags: MetaTagsProps = {
 		title: "Experience",
 	};
 
 	return {
 		workExperiences,
-		courses,
+		courseTerms: courseTerms.map((term) => ({
+			...term,
+			courses: term.courses.map((c) => courseMap[c.id]),
+		})),
 		pageMetaTags,
 	};
 };

@@ -1,5 +1,9 @@
 import { GraphQLClient, gql } from "graphql-request";
-import type { GetProjectsQuery, GetSkillsQuery } from "./generated";
+import type {
+	GetExperienceQuery,
+	GetProjectsQuery,
+	GetSkillsQuery,
+} from "./generated";
 
 export const hygraph = new GraphQLClient(
 	"https://us-east-1.cdn.hygraph.com/content/cl8hzzoiu59rq01tccufrg18c/master",
@@ -89,8 +93,18 @@ export const GET_EXPERIENCE = gql`
     }
     
     courses {
+      id
       name
       courseCode
+    }
+    
+    courseTerms(orderBy: startDate_DESC) {
+      name
+      startDate
+      endDate
+      courses {
+        id
+      }
     }
   }
 `;
@@ -98,3 +112,11 @@ export const GET_EXPERIENCE = gql`
 export type GetProjectsTag = GetProjectsQuery["projectTags"][number];
 export type GetSkillsSkill = GetSkillsQuery["skills"][number];
 export type ProjectPreview = GetProjectsQuery["projects"][number];
+export type GetExperienceCourse = GetExperienceQuery["courses"][number];
+export type GetExperienceCourseTerm = GetExperienceQuery["courseTerms"][number];
+export type GetExperienceMappedCourseTerm = Omit<
+	GetExperienceCourseTerm,
+	"courses"
+> & {
+	courses: GetExperienceCourse[];
+};

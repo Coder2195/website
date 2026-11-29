@@ -25,44 +25,27 @@
   const endDate = $derived(endDateString && new Date(endDateString));
 
   const current = $derived(!endDate || endDate > new Date());
-
-  let show = $state(false);
-  let element: HTMLDivElement;
-  $effect(() => {
-    const intersectionObserver = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.intersectionRatio > 0) {
-            show = true;
-          }
-        }
-      },
-      {
-        threshold: 0.9,
-      },
-    );
-    intersectionObserver.observe(element);
-  });
 </script>
 
 <div
-  bind:this={element}
   role="menuitem"
   tabindex="0"
-  class="border rounded-lg p-2 px-6 text-base bg-white/5 backdrop-blur-sm relative my-10 group {show
-    ? 'opacity-100 scale-100'
-    : 'opacity-0 scale-0'} duration-500 transition-all ease-in-out hover:scale-105 cursor-pointer"
+  class="border rounded-lg p-4 px-6 text-base bg-white/5 backdrop-blur-sm relative group duration-300 transition-all ease-out cursor-pointer"
 >
   <span
-    class="w-4 h-4 absolute -left-2 top-4.5 border-2 rounded-full block z-10 {current
-      ? 'animate-pulse-faster border-green-300   bg-green-400'
-      : 'border-white bg-black'}"
-  ></span>
+    class="w-4 h-4 absolute -left-2 top-4.5 rounded-full block z-10 {current
+      ? ' bg-green-400'
+      : ' bg-zinc-800 border-1 bordered'}"
+    >{#if current}<span
+        class="bg-green-500 animate-ping w-4 h-4 inline-block rounded-full absolute top-0 left-0"
+      ></span>
+    {/if}</span
+  >
   <span class="w-4 h-4 absolute -left-2 top-4.5 rounded-full block z-5 bg-black"
   ></span>
 
   <h3>{name}</h3>
-  <div class="text-sm flex gap-x-4 flex-wrap mt-4">
+  <div class="text-sm flex gap-x-6 flex-wrap mt-2">
     <span>
       <a
         href={locationUrl ||
@@ -70,7 +53,10 @@
         class="text-sm text-blue-500 items-center hover-underline w-fit inline"
         target="_blank"
       >
-        <MdiMapMarker aria-label="Location: " class="inline align-text-top" />
+        <MdiMapMarker
+          aria-label="Location: "
+          class="inline align-text-top mr-0.5"
+        />
         {location}
         <MaterialSymbolsOpenInNew
           aria-label="(open link in new tab)"
@@ -80,7 +66,10 @@
     </span>
     <span class="text-amber-500">{position}</span>
     <span class="text-gray-400"
-      ><LucideClock3 aria-label="Time Frame: " class="inline align-text-top" />
+      ><LucideClock3
+        aria-label="Time Frame: "
+        class="inline align-text-top mr-0.5"
+      />
       {startDate.toLocaleDateString(undefined, {
         month: "long",
         day: "numeric",
@@ -95,7 +84,7 @@
     >
   </div>
   {#if description}
-    <div class="mt-4">
+    <div class="mt-2">
       {@html description}
     </div>
   {/if}
