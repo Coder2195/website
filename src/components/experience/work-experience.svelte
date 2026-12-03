@@ -36,11 +36,12 @@
     class="w-4 h-4 absolute -left-2 top-4.5 rounded-full block z-10 {current
       ? ' bg-green-400'
       : ' bg-zinc-800 border-1 bordered'}"
-    >{#if current}<span
+  >
+    {#if current}<span
         class="bg-green-500 animate-ping w-4 h-4 inline-block rounded-full absolute top-0 left-0"
       ></span>
-    {/if}</span
-  >
+    {/if}
+  </span>
   <span class="w-4 h-4 absolute -left-2 top-4.5 rounded-full block z-5 bg-black"
   ></span>
 
@@ -65,8 +66,8 @@
       </a>
     </span>
     <span class="text-amber-500">{position}</span>
-    <span class="text-gray-400"
-      ><LucideClock3
+    <span class="text-gray-400">
+      <LucideClock3
         aria-label="Time Frame: "
         class="inline align-text-top mr-0.5"
       />
@@ -74,14 +75,16 @@
         month: "long",
         day: "numeric",
         year: "numeric",
+        timeZone: "UTC",
       })} - {endDate && endDate < new Date()
         ? endDate.toLocaleDateString(undefined, {
             month: "long",
             day: "numeric",
             year: "numeric",
+            timeZone: "UTC",
           })
-        : "Current"}</span
-    >
+        : "Current"}
+    </span>
   </div>
   {#if description}
     <div class="mt-2">
