@@ -60,7 +60,7 @@
     },
     {
       name: "Email",
-      href: "mailto:contact@coder2195.dev",
+      href: "mailto:me@coder2195.dev",
       icon: MdiEmail,
     },
     {
@@ -107,9 +107,9 @@
   >
     <div class="sticky top-1/2 pb-4" bind:clientHeight={howEndUpContentHeight}>
       <h2>How did you end up here? :3</h2>
-      <span class="absolute right-0 -bottom-16"
-        ><ScrollProgress progress={howEndUpProgress} /></span
-      >
+      <span class="absolute right-0 -bottom-16">
+        <ScrollProgress progress={howEndUpProgress} />
+      </span>
     </div>
   </div>
   <div class="h-screen"></div>
@@ -120,12 +120,12 @@
   >
     <div class="sticky top-1/2" bind:clientHeight={aboutMeContentHeight}>
       <h2>A curious queer programmer.</h2>
-      <a href="about-me" class="button mt-2 inline-block"
-        >Learn more about me.</a
-      >
-      <span class="absolute right-0 -bottom-16"
-        ><ScrollProgress progress={aboutMeProgress} /></span
-      >
+      <a href="about-me" class="button mt-2 inline-block">
+        Learn more about me.
+      </a>
+      <span class="absolute right-0 -bottom-16">
+        <ScrollProgress progress={aboutMeProgress} />
+      </span>
     </div>
   </div>
   <div class="h-screen"></div>
@@ -137,9 +137,9 @@
     <div class="sticky top-1/2" bind:clientHeight={projectsContentHeight}>
       <h2>An aspiring software engineer specializing in web development.</h2>
       <a href="projects" class="button mt-2 inline-block">See my work.</a>
-      <span class="absolute right-0 -bottom-16"
-        ><ScrollProgress progress={projectsProgress} /></span
-      >
+      <span class="absolute right-0 -bottom-16">
+        <ScrollProgress progress={projectsProgress} />
+      </span>
     </div>
   </div>
   <div class="h-screen"></div>
@@ -150,12 +150,12 @@
   >
     <div class="sticky top-1/2" bind:clientHeight={experienceContentHeight}>
       <h2>A girl with 7 years of experience.</h2>
-      <a href="experience" class="button mt-2 inline-block"
-        >See my experience.</a
-      >
-      <span class="absolute right-0 -bottom-16"
-        ><ScrollProgress progress={experienceProgress} /></span
-      >
+      <a href="experience" class="button mt-2 inline-block">
+        See my experience.
+      </a>
+      <span class="absolute right-0 -bottom-16">
+        <ScrollProgress progress={experienceProgress} />
+      </span>
     </div>
   </div>
   <div class="h-screen"></div>
