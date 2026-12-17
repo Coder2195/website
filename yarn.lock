@@ -1313,13 +1313,48 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@iconify/json@npm:^2.2.570":
-  version: 2.2.570
-  resolution: "@iconify/json@npm:2.2.570"
+"@iconify-json/fa6-solid@npm:^1":
+  version: 1.2.4
+  resolution: "@iconify-json/fa6-solid@npm:1.2.4"
   dependencies:
     "@iconify/types": "npm:*"
-    pathe: "npm:^2.0.3"
-  checksum: 10c0/c0aa2d5b0f697384a8c8a4d3647fec11005d35a8f8140e84157c6551b423b3919fe1c523425a74ea1b9737a9751cef53e705dbd8ec2de9b73a26590654b0cb89
+  checksum: 10c0/367f45b87f83344dde8ed520e4aa123b94b6499fcdcf50ffe3b7b6495c04f2d3bb1b3ab9f6465bed1ba58dd65a0f5822808f7961a24d3eee210101ac2aec9eb3
+  languageName: node
+  linkType: hard
+
+"@iconify-json/fe@npm:^1":
+  version: 1.2.4
+  resolution: "@iconify-json/fe@npm:1.2.4"
+  dependencies:
+    "@iconify/types": "npm:*"
+  checksum: 10c0/e38dc63c0dc5b59b6ba05c92c96cbb35b672181dc909c28a3b47a2cf617e61433ac8ac4cffa8002cbc5d44191028a74e35df4f04db93c348e9880900b6d72c1b
+  languageName: node
+  linkType: hard
+
+"@iconify-json/lucide@npm:^1":
+  version: 1.2.167
+  resolution: "@iconify-json/lucide@npm:1.2.167"
+  dependencies:
+    "@iconify/types": "npm:*"
+  checksum: 10c0/adb76d87da68c6a75fc5531d3a3b1ae0378a7d64f8d461b9701d9b99d4cd0fd3ff5147a629626c0dac8d78273b7cbdb3233ff70580446155b9f5e37cad80ddbb
+  languageName: node
+  linkType: hard
+
+"@iconify-json/material-symbols@npm:^1":
+  version: 1.2.103
+  resolution: "@iconify-json/material-symbols@npm:1.2.103"
+  dependencies:
+    "@iconify/types": "npm:*"
+  checksum: 10c0/2f62279a13060369d83fc007df2b87908653605172c51434bb3f8ea22dfe8b0f1b548dec994d7957d4ed4f202412bab2ae00e3555ac6ad4fbb0fd180a198c4e0
+  languageName: node
+  linkType: hard
+
+"@iconify-json/mdi@npm:^1":
+  version: 1.2.3
+  resolution: "@iconify-json/mdi@npm:1.2.3"
+  dependencies:
+    "@iconify/types": "npm:*"
+  checksum: 10c0/4d11426abba03464e5ebe4675c87cc39c720e54b7c28265ff9ccd93f229a51f7616bb0a8f1c01412eac3cc9a1ebdc0a122bbaa3395c14d30834d96f8a141e96d
   languageName: node
   linkType: hard
 
@@ -5402,7 +5437,11 @@ __metadata:
     "@graphql-codegen/typescript-graphql-request": "npm:^8.0.2"
     "@graphql-codegen/typescript-operations": "npm:^7.0.5"
     "@graphql-codegen/typescript-resolvers": "npm:^7.0.1"
-    "@iconify/json": "npm:^2.2.570"
+    "@iconify-json/fa6-solid": "npm:^1"
+    "@iconify-json/fe": "npm:^1"
+    "@iconify-json/lucide": "npm:^1"
+    "@iconify-json/material-symbols": "npm:^1"
+    "@iconify-json/mdi": "npm:^1"
     "@sveltejs/adapter-cloudflare": "npm:^10.0.1"
     "@sveltejs/kit": "npm:^3.5.3"
     "@sveltejs/vite-plugin-svelte": "npm:^7.3.3"
