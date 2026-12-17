@@ -13,7 +13,7 @@ export const prerender = false;
 export const load: PageServerLoad = async ({ params, setHeaders }) => {
 	setHeaders({
 		"Cache-Control": "public, max-age=0, must-revalidate",
-		"Cloudflare-CDN-Cache-Control": "max-age=60, stale-while-revalidate=3600",
+		"Cloudflare-CDN-Cache-Control": "max-age=300, stale-while-revalidate=3600",
 	});
 
 	const { project } = await hygraph.request<

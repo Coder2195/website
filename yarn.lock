@@ -276,7 +276,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cloudflare/build-output-utils@npm:1.0.3, @cloudflare/build-output-utils@npm:^1.0.0-rc.8":
+"@cloudflare/build-output-utils@npm:1.0.3, @cloudflare/build-output-utils@npm:^1.0.0, @cloudflare/build-output-utils@npm:^1.0.0-rc.8":
   version: 1.0.3
   resolution: "@cloudflare/build-output-utils@npm:1.0.3"
   dependencies:
@@ -285,7 +285,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cloudflare/config@npm:1.2.0, @cloudflare/config@npm:^1.0.0-rc.7":
+"@cloudflare/config@npm:1.2.0, @cloudflare/config@npm:^1.0.0, @cloudflare/config@npm:^1.0.0-rc.7":
   version: 1.2.0
   resolution: "@cloudflare/config@npm:1.2.0"
   dependencies:
@@ -301,7 +301,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cloudflare/runtime-types@npm:1.0.4":
+"@cloudflare/runtime-types@npm:1.0.4, @cloudflare/runtime-types@npm:^1.0.0":
   version: 1.0.4
   resolution: "@cloudflare/runtime-types@npm:1.0.4"
   dependencies:
@@ -725,7 +725,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@graphql-codegen/client-preset@npm:^7.0.0":
+"@graphql-codegen/client-preset@npm:^7.0.0, @graphql-codegen/client-preset@npm:^7.0.1":
   version: 7.0.1
   resolution: "@graphql-codegen/client-preset@npm:7.0.1"
   dependencies:
@@ -839,7 +839,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@graphql-codegen/typescript-operations@npm:^7.0.1, @graphql-codegen/typescript-operations@npm:^7.0.3":
+"@graphql-codegen/typescript-operations@npm:^7.0.3, @graphql-codegen/typescript-operations@npm:^7.0.5":
   version: 7.0.5
   resolution: "@graphql-codegen/typescript-operations@npm:7.0.5"
   dependencies:
@@ -877,7 +877,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@graphql-codegen/typescript@npm:^7.0.1":
+"@graphql-codegen/typescript@npm:^7.0.1, @graphql-codegen/typescript@npm:^7.0.2":
   version: 7.0.2
   resolution: "@graphql-codegen/typescript@npm:7.0.2"
   dependencies:
@@ -1313,7 +1313,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@iconify/json@npm:^2.2.557":
+"@iconify/json@npm:^2.2.570":
   version: 2.2.570
   resolution: "@iconify/json@npm:2.2.570"
   dependencies:
@@ -2119,7 +2119,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sveltejs/kit@npm:^3.2.0":
+"@sveltejs/kit@npm:^3.5.3":
   version: 3.5.3
   resolution: "@sveltejs/kit@npm:3.5.3"
   dependencies:
@@ -2156,7 +2156,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sveltejs/vite-plugin-svelte@npm:^7.3.1":
+"@sveltejs/vite-plugin-svelte@npm:^7.3.3":
   version: 7.3.3
   resolution: "@sveltejs/vite-plugin-svelte@npm:7.3.3"
   dependencies:
@@ -2508,7 +2508,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vite-pwa/sveltekit@npm:^2.0.2":
+"@vite-pwa/sveltekit@npm:^2.0.6":
   version: 2.0.6
   resolution: "@vite-pwa/sveltekit@npm:2.0.6"
   dependencies:
@@ -2852,6 +2852,21 @@ __metadata:
   version: 1.0.30001834
   resolution: "caniuse-lite@npm:1.0.30001834"
   checksum: 10c0/d31cec9464c46efc25b070143b1436cc842a6b80e2f6e5785177b911d007f42d847df07c2015e3019432c61ad6429e965a79a1c078740b7044df90bf76d52cbb
+  languageName: node
+  linkType: hard
+
+"cf@npm:^1.1.0":
+  version: 1.1.0
+  resolution: "cf@npm:1.1.0"
+  dependencies:
+    "@cloudflare/build-output-utils": "npm:^1.0.0"
+    "@cloudflare/config": "npm:^1.0.0"
+    "@cloudflare/runtime-types": "npm:^1.0.0"
+    miniflare: "npm:^5.20261207.0"
+  bin:
+    cf: ./bin/cf
+    cloudflare: ./bin/cf
+  checksum: 10c0/9637e1ff57d69f82b01de4d7e93f92d9b0cf60e54301fc34470c5617e46b9f52e89d162e3e9be2cf4225e757703b37b5ed3aca72f64720cadc2e89c4f88edc75
   languageName: node
   linkType: hard
 
@@ -3646,7 +3661,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graphql@npm:^16.0.0":
+"graphql@npm:^16.15.0":
   version: 16.15.0
   resolution: "graphql@npm:16.15.0"
   checksum: 10c0/b97c78a02dab6392cdc492e78290bca479b5881dbeeefaed79cc88128b0e9a810feea043da61c5cd086f1af645dc9c46d61ed5297995031d8542a11c94f7cd0f
@@ -4199,7 +4214,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"miniflare@npm:5.20261210.0":
+"miniflare@npm:5.20261210.0, miniflare@npm:^5.20261207.0":
   version: 5.20261210.0
   resolution: "miniflare@npm:5.20261210.0"
   dependencies:
@@ -4907,7 +4922,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"svelte-check@npm:^4.7.8":
+"svelte-check@npm:^4.8.1":
   version: 4.8.1
   resolution: "svelte-check@npm:4.8.1"
   dependencies:
@@ -4937,7 +4952,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"svelte@npm:^5.57.3":
+"svelte@npm:^5.61.1":
   version: 5.61.1
   resolution: "svelte@npm:5.61.1"
   dependencies:
@@ -5163,7 +5178,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"unplugin-icons@npm:^24.0.0":
+"unplugin-icons@npm:^24.0.1":
   version: 24.0.1
   resolution: "unplugin-icons@npm:24.0.1"
   dependencies:
@@ -5277,7 +5292,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vite@npm:^8.3.8":
+"vite@npm:^8.4.4":
   version: 8.4.4
   resolution: "vite@npm:8.4.4"
   dependencies:
@@ -5382,27 +5397,28 @@ __metadata:
   resolution: "website@workspace:."
   dependencies:
     "@graphql-codegen/cli": "npm:^8.0.0"
-    "@graphql-codegen/client-preset": "npm:^7.0.0"
-    "@graphql-codegen/typescript": "npm:^7.0.1"
+    "@graphql-codegen/client-preset": "npm:^7.0.1"
+    "@graphql-codegen/typescript": "npm:^7.0.2"
     "@graphql-codegen/typescript-graphql-request": "npm:^8.0.2"
-    "@graphql-codegen/typescript-operations": "npm:^7.0.1"
+    "@graphql-codegen/typescript-operations": "npm:^7.0.5"
     "@graphql-codegen/typescript-resolvers": "npm:^7.0.1"
-    "@iconify/json": "npm:^2.2.557"
+    "@iconify/json": "npm:^2.2.570"
     "@sveltejs/adapter-cloudflare": "npm:^10.0.1"
-    "@sveltejs/kit": "npm:^3.2.0"
-    "@sveltejs/vite-plugin-svelte": "npm:^7.3.1"
+    "@sveltejs/kit": "npm:^3.5.3"
+    "@sveltejs/vite-plugin-svelte": "npm:^7.3.3"
     "@tailwindcss/vite": "npm:^4.3.5"
     "@unpic/svelte": "npm:^1.0.1"
-    "@vite-pwa/sveltekit": "npm:^2.0.2"
-    graphql: "npm:^16.0.0"
+    "@vite-pwa/sveltekit": "npm:^2.0.6"
+    cf: "npm:^1.1.0"
+    graphql: "npm:^16.15.0"
     graphql-request: "npm:^7.4.0"
-    svelte: "npm:^5.57.3"
-    svelte-check: "npm:^4.7.8"
+    svelte: "npm:^5.61.1"
+    svelte-check: "npm:^4.8.1"
     svelte-meta-tags: "npm:^5.0.3"
     tailwindcss: "npm:^4.3.5"
     typescript: "npm:^6.0.3"
-    unplugin-icons: "npm:^24.0.0"
-    vite: "npm:^8.3.8"
+    unplugin-icons: "npm:^24.0.1"
+    vite: "npm:^8.4.4"
     wrangler: "npm:^4.174.0"
   languageName: unknown
   linkType: soft
