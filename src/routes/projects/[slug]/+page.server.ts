@@ -8,15 +8,14 @@ import { GET_PROJECT, hygraph } from "#lib/graphql/index.ts";
 import { addQueryParams } from "#lib/url.ts";
 import type { PageServerLoad } from "./$types";
 
-export const config = {
-	isr: {
-		expiration: 60,
-	},
-};
-
 export const prerender = false;
 
-export const load: PageServerLoad = async ({ params }) => {
+export const load: PageServerLoad = async ({ params, setHeaders }) => {
+	setHeaders({
+		"Cache-Control": "public, max-age=0, must-revalidate",
+		"Cloudflare-CDN-Cache-Control": "max-age=60, stale-while-revalidate=3600",
+	});
+
 	const { project } = await hygraph.request<
 		GetProjectQuery,
 		GetProjectQueryVariables
