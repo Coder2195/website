@@ -1,6 +1,6 @@
 <script lang="ts">
+  import { Image } from "@unpic/svelte";
   import type { GetProjectsTag, ProjectPreview } from "#lib/graphql/index.ts";
-  import { optimize } from "#lib/image.ts";
   import Fa6SolidThumbtack from "~icons/fa6-solid/thumbtack";
 
   let {
@@ -51,12 +51,12 @@
   >
     {#if project.coverImage}
       <div class="flex-1 aspect-video relative overflow-hidden">
-        <img
-          srcset={optimize(project.coverImage.url, [240, 480, 720])}
+        <Image
+          src={project.coverImage.url}
           alt={project.name}
-          width={480}
-          height={270}
-          class="object-cover object-center w-full h-full"
+          width={960}
+          height={540}
+          class="object-cover object-center w-full h-full max-w-full! max-h-full!"
         />
       </div>
     {/if}

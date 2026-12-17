@@ -1,6 +1,6 @@
 <script lang="ts">
+  import { Image } from "@unpic/svelte";
   import type { LinkType } from "#lib/graphql/generated.ts";
-  import { optimize } from "#lib/image.ts";
   import { progress } from "#lib/math.ts";
   import MaterialSymbolsCodeRounded from "~icons/material-symbols/code-rounded";
   import MaterialSymbolsLinkRounded from "~icons/material-symbols/link-rounded";
@@ -113,11 +113,14 @@
   class="h-dvh w-dvw fixed left-0 top-0 -z-50 bg-black"
   style="opacity:{showGridProgress};"
 >
-  <img
-    srcset={project.coverImage &&
-      optimize(project.coverImage.url, [480, 720, 1080, 1280])}
-    alt=""
-    class="absolute left-0 right-0 w-full h-full object-cover block"
-    style="opacity:{coverOpacity};"
-  />
+  {#if project.coverImage}
+    <Image
+      src={project.coverImage.url}
+      alt=""
+      width={800}
+      height={400}
+      class="absolute left-0 right-0 w-full h-full object-cover block max-w-full! max-h-full!"
+      style="opacity:{coverOpacity};"
+    />
+  {/if}
 </div>

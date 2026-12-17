@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { optimize } from "#lib/image.ts";
+  import { Image } from "@unpic/svelte";
+  import { transform } from "unpic/providers/cloudflare_images";
   import FeBirthdayCake from "~icons/fe/birthday-cake";
   import LucideGraduationCap from "~icons/lucide/graduation-cap";
   import MaterialSymbolsGlobeAsia from "~icons/material-symbols/globe-asia";
@@ -53,10 +54,11 @@
 <Section question="Biography" {progress}>
   <div class="flex flex-col sm:flex-row justify-between gap-4">
     <div class="sm:w-1/3">
-      <img
+      <Image
         alt="Selfie"
-        srcset={optimize("/pictures/selfie.png")}
+        src="/pictures/selfie.png"
         class="rounded-full p-4"
+        transformer={transform}
       />
     </div>
     <div class="flex-1">

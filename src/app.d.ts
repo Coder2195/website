@@ -18,6 +18,10 @@ declare global {
 			import type { SvelteHTMLElements } from "svelte/elements";
 			export default class extends SvelteComponent<SvelteHTMLElements["svg"]> {}
 		}
+
+		declare module "@unpic/svelte" {
+			export * from "../node_modules/@unpic/svelte/dist/index";
+		}
 	}
 }
 
