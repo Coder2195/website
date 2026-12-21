@@ -39,6 +39,7 @@
 	"dependencies": {
 		"@graphql-codegen/client-preset": "^7.0.1",
 		"@graphql-codegen/typescript-graphql-request": "^8.0.2",
+		"@iconify-json/bi": "^1.2.7",
 		"@iconify-json/fa6-solid": "^1",
 		"@iconify-json/fe": "^1",
 		"@iconify-json/lucide": "^1",

@@ -1313,6 +1313,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@iconify-json/bi@npm:^1.2.7":
+  version: 1.2.7
+  resolution: "@iconify-json/bi@npm:1.2.7"
+  dependencies:
+    "@iconify/types": "npm:*"
+  checksum: 10c0/6bd52acb93ced3146413065dceaba13088ac9afabb6cb7cd9dc3646a8fe6c664167192c62391ec9574cdc563dcc673dea473a82cf3a15bfaf39564161db226c4
+  languageName: node
+  linkType: hard
+
 "@iconify-json/fa6-solid@npm:^1":
   version: 1.2.4
   resolution: "@iconify-json/fa6-solid@npm:1.2.4"
@@ -5437,6 +5446,7 @@ __metadata:
     "@graphql-codegen/typescript-graphql-request": "npm:^8.0.2"
     "@graphql-codegen/typescript-operations": "npm:^7.0.5"
     "@graphql-codegen/typescript-resolvers": "npm:^7.0.1"
+    "@iconify-json/bi": "npm:^1.2.7"
     "@iconify-json/fa6-solid": "npm:^1"
     "@iconify-json/fe": "npm:^1"
     "@iconify-json/lucide": "npm:^1"

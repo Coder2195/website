@@ -1,6 +1,7 @@
 <script lang="ts">
   import ScrollProgress from "#/components/ui/scroll-progress.svelte";
   import { progress } from "#lib/math.ts";
+  import BiDiscord from "~icons/bi/discord";
   import MaterialSymbolsKey from "~icons/material-symbols/key";
   import MdiEmail from "~icons/mdi/email";
   import MdiGithub from "~icons/mdi/github";
@@ -62,6 +63,11 @@
       name: "Email",
       href: "mailto:me@coder2195.dev",
       icon: MdiEmail,
+    },
+    {
+      name: "Discord",
+      href: "https://discord.coder2195.dev",
+      icon: BiDiscord,
     },
     {
       name: "Public Key",
