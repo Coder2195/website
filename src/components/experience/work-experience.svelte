@@ -87,7 +87,7 @@
     </span>
   </div>
   {#if description}
-    <div class="mt-2">
+    <div class="mt-2 description">
       {@html description}
     </div>
   {/if}

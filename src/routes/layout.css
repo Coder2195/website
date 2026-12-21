@@ -195,7 +195,8 @@
 		@apply bg-purple-500/20 border-purple-500 text-purple-400;
 	}
 
-	.hover-underline {
+	.hover-underline,
+	.description a {
 		background:
 			linear-gradient(currentColor 0 0) bottom left / var(--underline-width, 0%)
 			var(--underline-thickness, 0.1em) no-repeat;
@@ -204,7 +205,8 @@
 	}
 
 	.hover-underline:hover,
-	.hover-underline-forced {
+	.hover-underline-forced,
+	.description a:hover {
 		--underline-width: 100%;
 	}
 }
@@ -230,4 +232,10 @@
     See https://stackoverflow.com/a/76207141.
   */
 	@apply absolute inset-0 -z-1;
+}
+
+.description {
+	a {
+		@apply text-blue-500;
+	}
 }
