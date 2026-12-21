@@ -3,7 +3,6 @@
   import "./layout.css";
   import { fade } from "svelte/transition";
   import { deepMerge, MetaTags } from "svelte-meta-tags";
-  import Background from "#/components/ui/background.svelte";
   import Splash from "#/components/ui/splash.svelte";
   import { page } from "$app/state";
 
@@ -22,4 +21,4 @@
     {@render children()}
   </main>
 {/key}
-<Background />
+<div id="background"></div>

@@ -6,9 +6,30 @@
   import MdiEmail from "~icons/mdi/email";
   import MdiGithub from "~icons/mdi/github";
 
-  let scrollY: number = $state(0);
-  let height: number = $state(0);
+  const LINKS = [
+    {
+      name: "Github",
+      href: "https://github.com/coder2195",
+      icon: MdiGithub,
+    },
+    {
+      name: "Email",
+      href: "mailto:me@coder2195.dev",
+      icon: MdiEmail,
+    },
+    {
+      name: "Discord",
+      href: "https://discord.coder2195.dev",
+      icon: BiDiscord,
+    },
+    {
+      name: "Public Key",
+      href: "/amber.asc",
+      icon: MaterialSymbolsKey,
+    },
+  ];
 
+  let scrollY: number = $state(0);
   let howEndUp: HTMLDivElement | undefined = $state();
   let howEndUpOffsetTop = $derived(howEndUp?.offsetTop ?? 0);
   let howEndUpHeight = $state(0);
@@ -52,29 +73,8 @@
   let experienceProgress = $derived(
     progress(scrollY, experienceMin, experienceMax),
   );
-
-  const LINKS = [
-    {
-      name: "Github",
-      href: "https://github.com/coder2195",
-      icon: MdiGithub,
-    },
-    {
-      name: "Email",
-      href: "mailto:me@coder2195.dev",
-      icon: MdiEmail,
-    },
-    {
-      name: "Discord",
-      href: "https://discord.coder2195.dev",
-      icon: BiDiscord,
-    },
-    {
-      name: "Public Key",
-      href: "/amber.asc",
-      icon: MaterialSymbolsKey,
-    },
-  ];
+  let contactHeight = $state(0);
+  let contact: HTMLDivElement | undefined = $state();
 
   const progressEnd = $derived(
     progress(
@@ -83,7 +83,20 @@
       experienceMax + (experienceHeight * 5) / 12,
     ),
   );
+
+  const redBackgroundOpacity = $derived(
+    progress(
+      scrollY,
+      (contact?.offsetTop || 999999) - contactHeight,
+      (contact?.offsetTop || 999999) - contactHeight / 3,
+    ),
+  );
 </script>
+
+<div
+  class="w-screen h-screen fixed left-0 top-0 bg-red-700 -z-50"
+  style="opacity:{redBackgroundOpacity};"
+></div>
 
 <svelte:window
   bind:scrollY
@@ -95,7 +108,7 @@
   }}
 />
 
-<div bind:clientHeight={height}>
+<div>
   <h1
     id="title"
     style="opacity:{1 - progressEnd}; transform:translateX({-progressEnd *
@@ -166,7 +179,11 @@
   </div>
   <div class="h-screen"></div>
 </div>
-<div class="min-h-screen flex justify-center items-center gap-16 flex-col">
+<div
+  class="min-h-screen flex justify-center items-center gap-16 flex-col"
+  bind:clientHeight={contactHeight}
+  bind:this={contact}
+>
   <h2>Get in touch.</h2>
   <div class="flex gap-4 flex-wrap justify-center">
     {#each LINKS as link}
