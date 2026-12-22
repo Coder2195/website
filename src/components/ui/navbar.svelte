@@ -1,10 +1,10 @@
 <script lang="ts">
-  let menuOpen = $state(false);
-  let menuFocus = $state(false);
+  let isOpen = $state(false);
   let menu: HTMLElement | undefined = $state();
 
   import MaterialSymbolsCardsStackOutlineRounded from "~icons/material-symbols/cards-stack-outline-rounded";
   import MaterialSymbolsFolderCodeOutline from "~icons/material-symbols/folder-code-outline";
+  import MaterialSymbolsInkPen from "~icons/material-symbols/ink-pen";
   import MaterialSymbolsPerson from "~icons/material-symbols/person";
 
   const LINKS = [
@@ -23,15 +23,18 @@
       href: "/experience",
       Icon: MaterialSymbolsCardsStackOutlineRounded,
     },
+    {
+      name: "Blog",
+      href: "/blog",
+      Icon: MaterialSymbolsInkPen,
+    },
   ];
 
   function checkClose(e: Node) {
-    if (menuOpen && menu && !menu.contains(e)) {
-      menuOpen = false;
+    if (isOpen && menu && !menu.contains(e)) {
+      isOpen = false;
     }
   }
-
-  const isOpen = $derived(menuFocus || menuOpen);
 </script>
 
 <svelte:window
@@ -42,16 +45,15 @@
     checkClose(e.target as Node);
   }}
   onscroll={() => {
-    menuOpen = false;
-    menuFocus = false;
+    isOpen = false;
   }}
 />
 
 <nav>
   <div class="border w-16 h-16 p-2 button">
     <a href="/">
-      <img src="/icon.webp" alt="Home" class="w-full h-full rounded-full" /></a
-    >
+      <img src="/icon.webp" alt="Home" class="w-full h-full rounded-full" />
+    </a>
   </div>
   <div
     bind:this={menu}
@@ -60,14 +62,10 @@
     <button
       type="button"
       onclick={(e) => {
-        if (menuOpen) {
+        if (isOpen) {
           e.currentTarget.blur();
-          menuFocus = false;
         }
-        menuOpen = !menuOpen;
-      }}
-      onfocus={() => {
-        menuFocus = true;
+        isOpen = !isOpen;
       }}
       class="aspect-square h-16 button overflow-hidden"
       aria-label="{isOpen ? 'Close' : 'Open'} Menu"
@@ -91,18 +89,19 @@
 
     <div
       class="{isOpen
-        ? 'md:w-56 md:h-16 w-16 h-56'
-        : 'md:w-0 md:h-16 w-16 h-0'} overflow-hidden absolute md:right-full right-0 top-full md:top-0 transition-all duration-300"
+        ? 'md:w-110 md:h-18 w-32 h-80'
+        : 'md:w-0 md:h-18 w-32 h-0'} overflow-hidden absolute md:right-full right-0 top-full md:top-0 transition-all duration-300"
     >
       <div
-        class="md:w-56 md:h-16 w-16 h-56 flex md:flex-row flex-col gap-2 items-center justify-center flex-w"
+        class="md:w-120 md:h-18 w-32 h-80 flex md:flex-row flex-col gap-2 items-center justify-center"
       >
         {#each LINKS as link}
           <a
             href={link.href}
-            class="button w-16 h-16 block p-2 transition-[width,height] delay-50 duration-300"
+            class="button w-full md:w-auto h-16 p-2 transition-[width,height] delay-50 duration-300 flex items-center justify-between flex-col rounded-xl"
           >
-            <link.Icon class="w-full h-full" aria-label={link.name} />
+            <link.Icon class="w-12 h-12" aria-label={link.name} />
+            <p>{link.name}</p>
           </a>
         {/each}
       </div>

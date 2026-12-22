@@ -239,3 +239,21 @@
 		@apply text-blue-500;
 	}
 }
+
+#blog-content {
+	p {
+		margin: 1rem 0;
+	}
+
+	img {
+		margin: 0 auto;
+		max-height: 75dvh;
+		width: auto;
+	}
+
+	@apply rounded-2xl border p-7 text-lg/loose;
+}
+
+#blog-details {
+	@apply pt-0 p-7 block font-extrabold;
+}
